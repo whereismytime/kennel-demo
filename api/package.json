@@ -1,0 +1,10 @@
+{
+  "name": "dog-kennel-api",
+  "version": "1.0.0",
+  "description": "Отправка заявок с сайта питомника собак в Telegram",
+  "main": "src/functions/*.js",
+  "private": true,
+  "dependencies": {
+    "@azure/functions": "^4.5.0"
+  }
+}

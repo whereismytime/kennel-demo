@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Кучерики — цуценята той-пуделя, мальтезе, бішона, кавалера та шпіца</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#1C1426">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Цуценята декоративних порід / Toy breed puppies">
+  <meta property="og:description" content="Той-пудель, мальтезе, бішон, кавалер і шпіц. Родовід FCI і відео кожного цуценяти.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#puppies" data-i18n="skip"></a>
+  <p class="demo-note" id="demoNote" data-i18n="demo" hidden></p>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-in">
+      <a class="logo" href="#top" data-bind="name"></a>
+      <nav class="nav" id="nav" data-i18n-label="menuTitle"></nav>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" data-i18n-label="langLabel"><button type="button" data-lang="uk" aria-pressed="true">УКР</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn btn-light btn-sm" id="headerWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="icon-btn menu-btn" type="button" data-open="menu" data-i18n-label="menuOpen">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <svg class="curls" viewBox="0 0 1280 700" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 688 C 120 650, 220 700, 340 672 S 470 650, 520 680" stroke="#FF9F5A"/>
+        <path d="M1196 26 c 30 -30 70 0 50 30 s -60 30 -30 62 s 70 6 56 -30" stroke="#9AD8FF"/>
+        <path d="M1180 640 c -40 -30 -10 -90 30 -70 s 30 80 -10 90 s -60 -60 -20 -100" stroke="#FF6F91"/>
+        <path d="M692 60 q 20 30 0 60 q -20 30 0 60 q 20 30 0 60" stroke="#FFD54A"/>
+      </svg>
+      <div class="hero-copy">
+        <h1 data-i18n="heroTitle"></h1>
+        <p class="hero-text" id="heroText"></p>
+        <div class="hero-actions">
+          <a class="btn btn-pink btn-lg" href="#puppies" data-i18n="seePuppies"></a>
+          <a class="btn btn-outline btn-lg" id="heroWa" href="#" target="_blank" rel="noopener" data-i18n="waVideo"></a>
+        </div>
+        <dl class="stats" id="stats"></dl>
+      </div>
+      <div class="hero-media">
+        <img id="heroImg" alt="" fetchpriority="high">
+        <button class="hero-card" type="button" id="heroCard"></button>
+      </div>
+    </section>
+
+    <section class="section wrap" id="breeds">
+      <h2 data-i18n="breedsTitle"></h2>
+      <p class="lead" data-i18n="breedsLead"></p>
+      <div class="breed-grid" id="breedGrid"></div>
+    </section>
+
+    <section class="section wrap" id="puppies">
+      <div class="section-head">
+        <h2 data-i18n="puppiesTitle"></h2>
+        <p class="lead" id="puppiesLead"></p>
+      </div>
+      <div class="filters" id="filters" role="group" data-i18n-label="filtersLabel"></div>
+      <div class="puppy-grid" id="puppyGrid"></div>
+      <p class="empty" id="puppyEmpty" hidden><span data-i18n="empty"></span> <button class="link-btn" type="button" data-open-request data-i18n="emptyLink"></button> <span data-i18n="emptyTail"></span></p>
+    </section>
+
+    <section class="section wrap split" id="growth">
+      <div class="split-text">
+        <h2 data-i18n="growthTitle"></h2>
+        <p class="lead" data-i18n="growthLead"></p>
+        <p class="muted small" id="growthNote"></p>
+      </div>
+      <div class="compare" id="compare">
+        <img id="growAdult" alt="">
+        <div class="compare-top" id="compareTop"><img id="growPuppy" alt=""></div>
+        <span class="compare-label left" data-i18n="puppyLabel"></span><span class="compare-label right" data-i18n="adultLabel"></span>
+        <div class="compare-line" id="compareLine"><span></span></div>
+        <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" data-i18n-label="compareLabel">
+      </div>
+    </section>
+
+    <section class="section wrap" id="quiz">
+      <div class="quiz-box">
+        <div class="quiz-side">
+          <h2 data-i18n="quizTitle"></h2>
+          <p class="lead" data-i18n="quizLead"></p>
+        </div>
+        <div class="quiz-card" id="quizCard" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section wrap two-cards">
+      <article class="card-light">
+        <div class="live-dot" data-i18n="live"></div>
+        <img class="live-img" id="liveImg" alt="" loading="lazy">
+        <h3 data-i18n="liveTitle"></h3>
+        <p data-i18n="liveText"></p>
+        <a class="btn btn-dark" id="channelLink" href="#" target="_blank" rel="noopener" data-i18n="subscribe"></a>
+      </article>
+      <article class="card-dark">
+        <h3 data-i18n="docsTitle"></h3>
+        <div class="docs" id="docs"></div>
+        <p data-i18n="docsNote"></p>
+      </article>
+    </section>
+
+    <section class="section wrap" id="how">
+      <h2 data-i18n="howTitle"></h2>
+      <ol class="steps" id="steps"></ol>
+      <p class="delivery" id="deliveryText"></p>
+    </section>
+
+    <section class="section wrap" id="parents">
+      <h2 data-i18n="parentsTitle"></h2>
+      <div class="parents" id="parentsGrid"></div>
+    </section>
+
+    <section class="section wrap" id="graduates">
+      <h2 data-i18n="gradTitle"></h2>
+      <p class="lead" id="gradLead"></p>
+      <div class="grad-grid" id="gradGrid"></div>
+    </section>
+
+    <section class="section wrap split" id="faq">
+      <h2 class="faq-title" data-i18n="faqTitle"></h2>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <section class="wrap">
+      <div class="cta">
+        <h2 data-i18n="ctaTitle"></h2>
+        <div class="cta-actions" id="ctaLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap" id="footer"></footer>
+
+  <a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>
+  </a>
+
+  <!-- Меню -->
+  <dialog class="sheet sheet-side" id="menu" data-i18n-label="menuTitle">
+    <div class="sheet-inner">
+      <div class="sheet-head"><span class="sheet-title" data-i18n="menuTitle"></span><button class="icon-btn" type="button" data-close data-i18n-label="close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <nav class="menu-list" id="menuList"></nav>
+    </div>
+  </dialog>
+
+  <!-- Страница породы -->
+  <dialog class="breed-page" id="breedPage" aria-labelledby="bpTitle">
+    <div class="bp-inner" id="bpInner"></div>
+  </dialog>
+
+  <!-- Бронь / лист ожидания -->
+  <dialog class="sheet sheet-bottom" id="formSheet" aria-labelledby="fsTitle">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <div><h2 class="sheet-title" id="fsTitle"></h2><p class="sheet-sub" id="fsSub"></p></div>
+        <button class="icon-btn" type="button" data-close data-i18n-label="close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <form class="form" id="leadForm" novalidate>
+        <input type="hidden" name="kind">
+        <input type="hidden" name="puppy">
+        <input type="hidden" name="lang">
+        <label class="field"><span data-i18n="fName"></span><input class="input" name="name" autocomplete="name" data-required></label>
+        <label class="field"><span data-i18n="fPhone"></span><input class="input" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+972…" data-required data-phone></label>
+        <label class="field" id="breedField"><span data-i18n="fBreed"></span><select class="input" name="breed" id="breedSelect"></select></label>
+        <label class="field"><span data-i18n="fCity"></span><input class="input" name="city" autocomplete="address-level2"></label>
+        <div class="hp" aria-hidden="true"><label><span data-i18n="hp"></span> <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="form-error" id="formError" hidden></p>
+        <button class="btn btn-pink btn-lg btn-block" type="submit" id="formSubmit"></button>
+        <p class="fine" data-i18n="fine"></p>
+      </form>
+      <div class="done" id="formDone" hidden>
+        <div class="done-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3 id="doneTitle"></h3>
+        <p id="doneText"></p>
+        <button class="btn btn-outline btn-lg btn-block" type="button" data-close data-i18n="close"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Просмотр фото -->
+  <dialog class="lightbox" id="lightbox" data-i18n-label="photo">
+    <button class="lb-close icon-btn" type="button" data-close data-i18n-label="close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  </dialog>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

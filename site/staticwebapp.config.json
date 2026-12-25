@@ -1,0 +1,11 @@
+{
+  "platform": { "apiRuntime": "node:22" },
+  "routes": [
+    { "route": "/img/*", "headers": { "Cache-Control": "public, max-age=604800" } }
+  ],
+  "responseOverrides": { "404": { "redirect": "/", "statusCode": 302 } },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  }
+}
