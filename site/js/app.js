@@ -129,7 +129,7 @@
     $('#nav').innerHTML = t('nav').map((label, i) => `<a href="#${ids[i]}">${esc(label)}</a>`).join('');
     $('#stats').innerHTML = t('stats').map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
     $('#docs').innerHTML = t('docs').map(([a, b]) => `<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('');
-    const colors = ['#FF9F5A', '#9AD8FF', '#C7B8FF', '#FF6F91', '#FFD54A'];
+    const colors = ['#E8955A', '#86C0DB', '#B5A3E3', '#E8668A', '#EDBE45'];
     $('#steps').innerHTML = t('steps').map(([a, b], i) => `<li style="--c:${colors[i % 5]}"><b>${i + 1}</b><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join('');
     $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     setTitle();

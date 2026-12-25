@@ -37,7 +37,7 @@ window.SITE = {
      traits — шкали на сторінці породи, від 0 до 100 */
   breeds: [
     {
-      id: "poodle", color: "#FF9F5A", tint: "#FFC79E", priceFrom: 9000,
+      id: "poodle", color: "#E8955A", tint: "#F5CFAE", priceFrom: 9000,
       name: { uk: "Той-пудель", en: "Toy Poodle" }, short: { uk: "Той-пудель", en: "Toy Poodle" },
       photo: U("1779127291721-732206746340"), pos: "50% 35%",
       lead: { uk: "Розумний, майже не линяє", en: "Clever, barely sheds" },
@@ -49,7 +49,7 @@ window.SITE = {
                 en: [["Size", 20, "tiny"], ["Shedding", 10, "almost none"], ["Energy", 70, "high"], ["Coat care", 70, "regular trims"]] },
     },
     {
-      id: "maltese", color: "#9AD8FF", tint: "#C8EAFF", priceFrom: 8500,
+      id: "maltese", color: "#86C0DB", tint: "#C9E3EF", priceFrom: 8500,
       name: { uk: "Мальтезе", en: "Maltese" }, short: { uk: "Мальтезе", en: "Maltese" },
       photo: U("1614293380205-338ce4a10597"), pos: "50% 40%",
       lead: { uk: "Ніжний, шовкова шерсть", en: "Gentle, silky coat" },
@@ -61,7 +61,7 @@ window.SITE = {
                 en: [["Size", 15, "tiny"], ["Shedding", 20, "light"], ["Energy", 50, "medium"], ["Coat care", 90, "daily"]] },
     },
     {
-      id: "bichon", color: "#C7B8FF", tint: "#E0D7FF", priceFrom: 7500,
+      id: "bichon", color: "#B5A3E3", tint: "#DDD3F4", priceFrom: 7500,
       name: { uk: "Бішон фрізе", en: "Bichon Frise" }, short: { uk: "Бішон", en: "Bichon" },
       photo: U("1750858126323-06ce4715928d"), pos: "50% 40%",
       lead: { uk: "Веселий і товариський", en: "Cheerful and sociable" },
@@ -73,7 +73,7 @@ window.SITE = {
                 en: [["Size", 35, "small"], ["Shedding", 20, "light"], ["Energy", 70, "high"], ["Coat care", 80, "often"]] },
     },
     {
-      id: "cavalier", color: "#FF6F91", tint: "#FFA9BD", priceFrom: 9500,
+      id: "cavalier", color: "#E8668A", tint: "#F4B6C6", priceFrom: 9500,
       name: { uk: "Кавалер кінг чарльз спанієль", en: "Cavalier King Charles Spaniel" }, short: { uk: "Кавалер", en: "Cavalier" },
       photo: U("1613928521908-24ccf17a1707"), pos: "50% 30%",
       lead: { uk: "Ласкавий, ладнає з дітьми", en: "Affectionate, great with kids" },
@@ -85,7 +85,7 @@ window.SITE = {
                 en: [["Size", 45, "small"], ["Shedding", 50, "moderate"], ["Energy", 55, "medium"], ["Coat care", 50, "2–3 times a week"]] },
     },
     {
-      id: "spitz", color: "#FFD54A", tint: "#FFE68F", priceFrom: 8000,
+      id: "spitz", color: "#EDBE45", tint: "#F6DE96", priceFrom: 8000,
       name: { uk: "Померанський шпіц", en: "Pomeranian" }, short: { uk: "Шпіц", en: "Pomeranian" },
       photo: U("1759823794218-14f7a24c2c6c"), pos: "50% 40%",
       lead: { uk: "Жвавий, дзвінкий, пухнастий", en: "Lively, vocal, fluffy" },
