@@ -7,7 +7,7 @@ const RAW = (id, file) => `https://static.tildacdn.net/${id}/${file}`;
 
 window.GG = {
   brand: "Golden Garden",
-  logoIcon: RAW("tild6462-6230-4163-a437-633938663237", "IMG_8481.png"),
+  logoIcon: P("tild3764-6539-4237-b337-653065316665", "9E65070D-C90A-41B0-8.jpeg", 200),
   logoBig: RAW("tild3932-3431-4232-a165-656463613436", "8C98C8B7-308A-494E-B.png"),
   contacts: {
     phone: "+380 95 418 54 38",
