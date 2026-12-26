@@ -283,8 +283,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .colour { padding-top: clamp(64px, 7vw, 112px); }
 .colour-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px 64px; align-items: start; margin-bottom: 32px; }
 .colour-head h2 { font-size: clamp(36px, 26px + 2.2vw, 56px); }
-.colour-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
-.colour-row img { flex: 0 0 clamp(220px, 28vw, 340px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-md); scroll-snap-align: start; background: var(--surface); }
+.colour-row { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+.colour-row img { flex: 0 0 auto; width: clamp(220px, 28vw, 340px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-md); scroll-snap-align: start; background: var(--surface); }
 @media (max-width: 760px) { .colour-head { grid-template-columns: 1fr; } }
 
 /* Graduates */

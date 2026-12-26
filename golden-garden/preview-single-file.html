@@ -294,8 +294,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .colour { padding-top: clamp(64px, 7vw, 112px); }
 .colour-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px 64px; align-items: start; margin-bottom: 32px; }
 .colour-head h2 { font-size: clamp(36px, 26px + 2.2vw, 56px); }
-.colour-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
-.colour-row img { flex: 0 0 clamp(220px, 28vw, 340px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-md); scroll-snap-align: start; background: var(--surface); }
+.colour-row { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+.colour-row img { flex: 0 0 auto; width: clamp(220px, 28vw, 340px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-md); scroll-snap-align: start; background: var(--surface); }
 @media (max-width: 760px) { .colour-head { grid-template-columns: 1fr; } }
 
 /* Graduates */
@@ -541,26 +541,26 @@ window.GG = {
   /* ---------- Graduates ---------- */
   graduatesPage: { title: "Graduates", lead: "Here you can see the graduates of our nursery" },
   graduates: [
-    ["Tiffany", "Girl", "Kyiv, Ukraine 🇺🇦", ["tild6663-6465-4532-b062-623665613537/IMG_7935.jpeg", "tild3566-3061-4432-b035-653333376461/1ED34836-77EC-47C5-B.jpeg", "tild3064-3635-4334-b363-643532393461/93289576-8080-4DEC-B.jpeg", "tild3963-3862-4662-b336-373739613636/B051F49A-3669-4EC7-8.jpeg"]],
-    ["Lexus", "Boy", "Katowice, Poland 🇵🇱", ["tild3563-3735-4433-b263-306566303630/IMG_7952.jpeg", "tild3766-6534-4533-b365-366139353732/IMG_7945.jpeg", "tild3864-3964-4430-b634-366332326265/IMG_7947.jpeg", "tild6332-3164-4434-b438-303232363333/IMG_7949.jpeg"]],
-    ["Persik", "Boy", "Athens, Greece 🇬🇷", ["tild3737-6164-4235-a262-633433326463/IMG_7944.jpeg", "tild6339-6633-4332-b463-616266666238/IMG_7943.jpeg", "tild6436-3734-4364-a630-353437376635/IMG_7953.jpeg", "tild3135-3832-4066-b062-366631653762/FD44A157-42F2-403B-9.jpeg"]],
-    ["Amur and Berni Lee", "Two brothers in one family", "Amur lives in Kyiv Tbilisi 🇺🇦🇬🇪 Bernie lives in Odessa 🇺🇦", ["tild6537-6665-4533-a330-633866393036/IMG_7951.jpeg", "tild6362-3134-4264-a430-303831396561/IMG_7950.jpeg", "tild3632-6436-4637-b237-366131306165/IMG_7942.jpeg", "tild6438-3433-4561-b831-323462633061/IMG_7955.jpeg"]],
-    ["Elly", "Girl", "Athens, Greece 🇬🇷", ["tild6162-3036-4233-b538-363932616565/IMG_7956.jpeg", "tild3061-3130-4530-b631-303763383338/IMG_7957.jpeg", "tild3431-3935-4133-b339-633432376334/IMG_7959.jpeg", "tild3866-3462-4130-b134-363432353132/IMG_7961.jpeg"]],
-    ["Archie", "Boy", "Prague, Czech Republic 🇨🇿", ["tild3435-6331-4263-b662-336639396530/96CD02B1-CB92-4E77-A.jpeg", "tild6334-3265-4837-b263-626635653134/IMG_7962.jpeg", "tild6437-3030-4265-a665-363833663133/AD03DC9B-F004-4D51-A.jpeg", "tild3437-3835-4834-b164-343632326361/D4DE29DF-7C99-4484-9.jpeg"]],
-    ["Bulochka", "Girl", "Kyiv 🇺🇦", ["tild3536-6162-4366-a332-336138623634/3E7BB15A-4535-4E87-A.jpeg", "tild6261-3564-4766-a530-333862653832/IMG_7973.jpeg", "tild3635-3564-4332-a566-303737396166/23AFE9BD-9F0C-4889-A.jpeg", "tild6465-3331-4561-a637-373332386637/F69D5BE4-1100-4FD3-A.jpeg"]],
-    ["Fibi", "Girl", "Munich, Germany 🇩🇪", ["tild3766-3431-4732-a264-636639373634/IMG_7968.jpeg", "tild3361-3431-4537-b365-313733376630/6B8DB948-08CD-4861-A.jpeg", "tild3331-6330-4633-a330-323938326463/IMG_7975.jpeg", "tild3030-6333-4239-a665-386336653637/035C0B1D-971A-4C70-8.jpeg"]],
-    ["Nolan", "Boy", "Valencia, Spain 🇪🇸", ["tild3230-3038-4531-a238-393636333864/IMG_7977.jpeg", "tild3831-3664-4532-b064-383637396435/IMG_7982.jpeg", "tild3331-6165-4366-b337-373032383731/IMG_7983.jpeg", "tild6335-3039-4631-a138-653533643532/IMG_7984.jpeg"]],
-    ["Michel’", "Girl", "Kyiv 🇺🇦", ["tild3435-3233-4335-a535-383635633438/IMG_7989.jpeg", "tild3936-6461-4233-b133-363966323138/IMG_7990.jpeg", "tild6234-3539-4064-b835-353334343563/IMG_7986.jpeg", "tild3532-3935-4431-b130-613731663361/IMG_7988.jpeg"]],
-    ["Molly", "Girl", "Hamburg, Germany 🇩🇪", ["tild3664-3237-4633-b333-633464393638/IMG_7992.jpeg", "tild3365-3533-4464-a333-383161636263/IMG_7993.jpeg"]],
-    ["Klementin", "Boy", "Kyiv 🇺🇦", ["tild3464-6631-4065-b139-313662643262/IMG_7666.jpeg", "tild3332-3666-4765-b537-313939653864/IMG_5097.jpeg", "tild6231-6534-4430-b964-333134323836/IMG_7997.jpeg", "tild6236-6161-4732-a239-353536363430/IMG_7860.jpeg"]],
-    ["Dexter (Lexus 2.0)", "Boy", "Kyiv 🇺🇦", ["tild6161-3161-4731-b939-333636383538/IMG_8009.jpeg", "tild3334-3535-4863-a131-323232336363/IMG_7967.jpeg", "tild6434-3563-4834-b038-343966353363/IMG_8006.jpeg", "tild3766-6632-4164-a131-323839386236/IMG_8008.jpeg"]],
-    ["Bentlie", "Boy", "Konche-Zaspa, Ukraine 🇺🇦", ["tild3437-3435-4464-a635-616632656538/IMG_8001.jpeg", "tild3637-3430-4235-b336-353330336563/IMG_8003.jpeg", "tild6265-3436-4262-b831-383033343238/IMG_8002.jpeg", "tild6432-6161-4266-b535-626261313636/IMG_8010.jpeg"]],
-    ["Milana", "Girl", "Kyiv 🇺🇦", ["tild3662-3933-4566-a232-616431303632/IMG_7999.jpeg"]],
-    ["Adriana", "Girl", "Kyiv 🇺🇦", ["tild3264-3230-4065-b336-363339626236/IMG_8004.jpeg", "tild3139-3064-4637-a462-396465336364/IMG_8005.jpeg", "tild6331-6265-4035-b464-323964653037/IMG_4809.jpeg", "tild3037-6634-4035-b739-383863363261/IMG_8012.jpeg"]],
-    ["Nike", "Boy", "Kyiv 🇺🇦", ["tild6638-3833-4366-a465-313762346434/IMG_7998.jpeg"]],
-    ["Achi-Teya", "Girl", "Kyiv 🇺🇦", ["tild6138-3863-4633-a266-313033396434/IMG_4522.jpeg", "tild3462-3036-4537-b736-343736623463/IMG_4525.jpeg", "tild3335-3563-4939-b436-356366316364/IMG_4524.jpeg", "tild6533-3334-4239-a261-636235303136/IMG_8018.jpeg"]],
-    ["Aisel’", "Girl", "Kyiv 🇺🇦", ["tild3233-3530-4535-a534-656430636237/IMG_8022.jpeg", "tild3061-3364-4264-b038-353836363233/IMG_8020.jpeg", "tild3661-3535-4964-a562-666535336266/IMG_8019.jpeg", "tild6665-6233-4864-a131-623139386462/IMG_8667.jpeg"]],
-    ["Luna", "Girl", "Kyiv 🇺🇦", ["tild6636-3235-4865-b639-333231653662/IMG_8023.jpeg", "tild6437-6662-4565-a432-396261363161/IMG_8024.jpeg", "tild3731-3136-4933-a134-316632366232/IMG_8025.jpeg"]],
+    ["Tiffany", "Girl", "Kyiv, Ukraine", ["tild6663-6465-4532-b062-623665613537/IMG_7935.jpeg", "tild3566-3061-4432-b035-653333376461/1ED34836-77EC-47C5-B.jpeg", "tild3064-3635-4334-b363-643532393461/93289576-8080-4DEC-B.jpeg", "tild3963-3862-4662-b336-373739613636/B051F49A-3669-4EC7-8.jpeg"]],
+    ["Lexus", "Boy", "Katowice, Poland", ["tild3563-3735-4433-b263-306566303630/IMG_7952.jpeg", "tild3766-6534-4533-b365-366139353732/IMG_7945.jpeg", "tild3864-3964-4430-b634-366332326265/IMG_7947.jpeg", "tild6332-3164-4434-b438-303232363333/IMG_7949.jpeg"]],
+    ["Persik", "Boy", "Athens, Greece", ["tild3737-6164-4235-a262-633433326463/IMG_7944.jpeg", "tild6339-6633-4332-b463-616266666238/IMG_7943.jpeg", "tild6436-3734-4364-a630-353437376635/IMG_7953.jpeg", "tild3135-3832-4066-b062-366631653762/FD44A157-42F2-403B-9.jpeg"]],
+    ["Amur and Berni Lee", "Two brothers in one family", "Amur lives in Kyiv, Tbilisi. Bernie lives in Odessa", ["tild6537-6665-4533-a330-633866393036/IMG_7951.jpeg", "tild6362-3134-4264-a430-303831396561/IMG_7950.jpeg", "tild3632-6436-4637-b237-366131306165/IMG_7942.jpeg", "tild6438-3433-4561-b831-323462633061/IMG_7955.jpeg"]],
+    ["Elly", "Girl", "Athens, Greece", ["tild6162-3036-4233-b538-363932616565/IMG_7956.jpeg", "tild3061-3130-4530-b631-303763383338/IMG_7957.jpeg", "tild3431-3935-4133-b339-633432376334/IMG_7959.jpeg", "tild3866-3462-4130-b134-363432353132/IMG_7961.jpeg"]],
+    ["Archie", "Boy", "Prague, Czech Republic", ["tild3435-6331-4263-b662-336639396530/96CD02B1-CB92-4E77-A.jpeg", "tild6334-3265-4837-b263-626635653134/IMG_7962.jpeg", "tild6437-3030-4265-a665-363833663133/AD03DC9B-F004-4D51-A.jpeg", "tild3437-3835-4834-b164-343632326361/D4DE29DF-7C99-4484-9.jpeg"]],
+    ["Bulochka", "Girl", "Kyiv", ["tild3536-6162-4366-a332-336138623634/3E7BB15A-4535-4E87-A.jpeg", "tild6261-3564-4766-a530-333862653832/IMG_7973.jpeg", "tild3635-3564-4332-a566-303737396166/23AFE9BD-9F0C-4889-A.jpeg", "tild6465-3331-4561-a637-373332386637/F69D5BE4-1100-4FD3-A.jpeg"]],
+    ["Fibi", "Girl", "Munich, Germany", ["tild3766-3431-4732-a264-636639373634/IMG_7968.jpeg", "tild3361-3431-4537-b365-313733376630/6B8DB948-08CD-4861-A.jpeg", "tild3331-6330-4633-a330-323938326463/IMG_7975.jpeg", "tild3030-6333-4239-a665-386336653637/035C0B1D-971A-4C70-8.jpeg"]],
+    ["Nolan", "Boy", "Valencia, Spain", ["tild3230-3038-4531-a238-393636333864/IMG_7977.jpeg", "tild3831-3664-4532-b064-383637396435/IMG_7982.jpeg", "tild3331-6165-4366-b337-373032383731/IMG_7983.jpeg", "tild6335-3039-4631-a138-653533643532/IMG_7984.jpeg"]],
+    ["Michel’", "Girl", "Kyiv", ["tild3435-3233-4335-a535-383635633438/IMG_7989.jpeg", "tild3936-6461-4233-b133-363966323138/IMG_7990.jpeg", "tild6234-3539-4064-b835-353334343563/IMG_7986.jpeg", "tild3532-3935-4431-b130-613731663361/IMG_7988.jpeg"]],
+    ["Molly", "Girl", "Hamburg, Germany", ["tild3664-3237-4633-b333-633464393638/IMG_7992.jpeg", "tild3365-3533-4464-a333-383161636263/IMG_7993.jpeg"]],
+    ["Klementin", "Boy", "Kyiv", ["tild3464-6631-4065-b139-313662643262/IMG_7666.jpeg", "tild3332-3666-4765-b537-313939653864/IMG_5097.jpeg", "tild6231-6534-4430-b964-333134323836/IMG_7997.jpeg", "tild6236-6161-4732-a239-353536363430/IMG_7860.jpeg"]],
+    ["Dexter (Lexus 2.0)", "Boy", "Kyiv", ["tild6161-3161-4731-b939-333636383538/IMG_8009.jpeg", "tild3334-3535-4863-a131-323232336363/IMG_7967.jpeg", "tild6434-3563-4834-b038-343966353363/IMG_8006.jpeg", "tild3766-6632-4164-a131-323839386236/IMG_8008.jpeg"]],
+    ["Bentlie", "Boy", "Konche-Zaspa, Ukraine", ["tild3437-3435-4464-a635-616632656538/IMG_8001.jpeg", "tild3637-3430-4235-b336-353330336563/IMG_8003.jpeg", "tild6265-3436-4262-b831-383033343238/IMG_8002.jpeg", "tild6432-6161-4266-b535-626261313636/IMG_8010.jpeg"]],
+    ["Milana", "Girl", "Kyiv", ["tild3662-3933-4566-a232-616431303632/IMG_7999.jpeg"]],
+    ["Adriana", "Girl", "Kyiv", ["tild3264-3230-4065-b336-363339626236/IMG_8004.jpeg", "tild3139-3064-4637-a462-396465336364/IMG_8005.jpeg", "tild6331-6265-4035-b464-323964653037/IMG_4809.jpeg", "tild3037-6634-4035-b739-383863363261/IMG_8012.jpeg"]],
+    ["Nike", "Boy", "Kyiv", ["tild6638-3833-4366-a465-313762346434/IMG_7998.jpeg"]],
+    ["Achi-Teya", "Girl", "Kyiv", ["tild6138-3863-4633-a266-313033396434/IMG_4522.jpeg", "tild3462-3036-4537-b736-343736623463/IMG_4525.jpeg", "tild3335-3563-4939-b436-356366316364/IMG_4524.jpeg", "tild6533-3334-4239-a261-636235303136/IMG_8018.jpeg"]],
+    ["Aisel’", "Girl", "Kyiv", ["tild3233-3530-4535-a534-656430636237/IMG_8022.jpeg", "tild3061-3364-4264-b038-353836363233/IMG_8020.jpeg", "tild3661-3535-4964-a562-666535336266/IMG_8019.jpeg", "tild6665-6233-4864-a131-623139386462/IMG_8667.jpeg"]],
+    ["Luna", "Girl", "Kyiv", ["tild6636-3235-4865-b639-333231653662/IMG_8023.jpeg", "tild6437-6662-4565-a432-396261363161/IMG_8024.jpeg", "tild3731-3136-4933-a134-316632366232/IMG_8025.jpeg"]],
   ],
 
   /* ---------- Exhibitions & Health ---------- */
@@ -568,8 +568,8 @@ window.GG = {
     title: "Titles and tests",
     lead: "We are an official kennel that primarily cares about the health of our pets. And we also want our tails to be seen by as many people as possible!",
     champions: [
-      { name: "UA*Sun Star Chester for Golden Garden", title: "Champion of Ukraine", photo: P("tild6166-3839-4761-b539-656439623130", "IMG_8127.jpeg", 1000), doc: P("tild3735-3739-4336-a637-336530663433", "IMG_8147.png", 1000) },
-      { name: "UA*Golden Garden Molly", title: "Champion of Ukraine", photo: P("tild6333-3038-4336-b336-306339396531", "IMG_8126.jpeg", 1000), doc: P("tild6530-3664-4565-b230-363332353232", "IMG_4038.jpeg", 1000) },
+      { name: "UA*Sun Star Chester for Golden Garden", title: "Champion of Ukraine", photo: P("tild3735-3739-4336-a637-336530663433", "IMG_8147.png", 1000), doc: P("tild6166-3839-4761-b539-656439623130", "IMG_8127.jpeg", 1000) },
+      { name: "UA*Golden Garden Molly", title: "Champion of Ukraine", photo: P("tild6530-3664-4565-b230-363332353232", "IMG_4038.jpeg", 1000), doc: P("tild6333-3038-4336-b336-306339396531", "IMG_8126.jpeg", 1000) },
     ],
   },
 
