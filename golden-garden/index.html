@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Golden Garden — British Golden Chinchilla cattery</title>
-  <meta name="description" content="We are engaged in professional breeding of British Golden Chinchilla kittens. All our cats are officially registered with FIFe.">
+  <title>Golden Garden — British Golden Chinchilla</title>
+  <meta name="description" content="We are engaged in professional breeding of British Golden Chinchilla kittens. In our kennel you will be able to find your tail, as this breed has many variations of color and coat type.">
   <meta name="theme-color" content="#F7F3ED">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,50 +13,40 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <p class="demo-bar">Design preview. Texts and photos are from the live site, the form does not send yet.</p>
 
   <header class="header" id="header">
     <div class="wrap header-in">
       <a class="logo" href="#/" aria-label="Golden Garden, home">
-        <img id="logoIcon" alt="" width="40" height="40">
+        <img id="logoImg" alt="" width="40" height="40">
         <span>Golden Garden</span>
       </a>
-      <nav class="nav" aria-label="Main">
-        <a href="#/kittens" data-nav="kittens">Kittens</a>
-        <a href="#/parents" data-nav="parents">Parents</a>
-        <a href="#/information" data-nav="information">Information</a>
-        <a href="#/graduates" data-nav="graduates">Graduates</a>
-        <a href="#/shows" data-nav="shows">Exhibitions &amp; Health</a>
-      </nav>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
       <div class="header-actions">
+        <div class="header-contacts" id="headerContacts"></div>
+        <a class="btn btn-primary btn-sm book header-cta" href="#/form">Book a call</a>
         <div class="lang">
-          <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langMenu">EN<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langMenu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>EN</button>
           <ul class="lang-menu" id="langMenu" hidden></ul>
         </div>
-        <a class="btn btn-primary btn-sm header-cta" href="#/apply">Apply for a kitten</a>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
   <div class="mobile-menu" id="mobileMenu" hidden>
-    <nav aria-label="Mobile">
-      <a href="#/">Home</a>
-      <a href="#/kittens">Kittens</a>
-      <a href="#/parents">Parents</a>
-      <a href="#/information">Information</a>
-      <a href="#/graduates">Graduates</a>
-      <a href="#/shows">Exhibitions &amp; Health</a>
-      <a href="#/about-kittens">About kittens</a>
-      <a href="#/colours">Colours</a>
-    </nav>
-    <a class="btn btn-primary btn-block" href="#/apply">Apply for a kitten</a>
+    <nav id="mobileNav" aria-label="Mobile"></nav>
+    <a class="btn btn-primary btn-block book" href="#/form">Book a call</a>
     <div class="mobile-contacts" id="mobileContacts"></div>
   </div>
 
   <main id="main" tabindex="-1"></main>
 
   <footer class="footer" id="footer"></footer>
+
+  <div class="widget">
+    <div class="widget-menu" id="widgetMenu" hidden></div>
+    <button class="widget-btn" id="widgetBtn" type="button" aria-label="Contact us" aria-expanded="false" aria-controls="widgetMenu"></button>
+  </div>
 
   <dialog class="lightbox" id="lightbox" aria-label="Photos">
     <button class="lb-close" type="button" data-lb-close aria-label="Close">

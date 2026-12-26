@@ -1,35 +1,37 @@
-/* Golden Garden — page rendering. All content lives in data.js */
+/* Golden Garden — layout. All content lives in data.js */
 (() => {
   'use strict';
   const D = window.GG;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const paras = (arr) => arr.map((p) => `<p>${esc(p)}</p>`).join('');
-  const lines = (s) => paras(String(s).split('\n'));
-  const tick = (arr) => `<ul class="ticks">${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  const T = (path, w) => `https://thb.tildacdn.net/${path.split('/')[0]}/-/resize/${w || 900}x/-/format/webp/${path.split('/').slice(1).join('/')}`;
+  const paras = (arr) => (Array.isArray(arr) ? arr : [arr]).map((p) => `<p>${esc(p)}</p>`).join('');
+  const ticks = (arr) => `<ul class="ticks">${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const btn = ([label, route], cls = 'btn-primary') => `<a class="btn ${cls}" href="#/${route}">${esc(label)}</a>`;
+  const img = (src, alt, extra = '') => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>`;
 
   const ICON = {
     left: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
     right: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
-    arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     tg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1 .4-1 1.6.1 1.9l4.6 1.4 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-1-.7-1.8-1.7-1.4zM9.8 14.3l-.4 3.9-1.3-4.2 9.3-6.3-7.6 6.6z"/></svg>',
     ig: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     phone: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    chat: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg>',
+    close: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   };
-  const C = D.contacts;
-  const socials = () => `
-    <a class="social" href="${C.telegram}" target="_blank" rel="noopener" aria-label="Telegram">${ICON.tg}</a>
-    <a class="social" href="${C.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${ICON.ig}</a>
-    <a class="social" href="tel:${C.phone.replace(/\s/g, '')}" aria-label="Call ${esc(C.phone)}">${ICON.phone}</a>`;
+  const H = D.header;
+  const tel = 'tel:' + H.phone.replace(/\s/g, '');
+  const socials = (cls = 'social') => `
+    <a class="${cls}" href="${esc(H.socials.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${ICON.ig}</a>
+    <a class="${cls}" href="${tel}" aria-label="Call ${esc(H.phone)}">${ICON.phone}</a>
+    <a class="${cls}" href="${esc(H.socials.telegram)}" target="_blank" rel="noopener" aria-label="Telegram">${ICON.tg}</a>`;
 
-  /* ---------- Shared pieces ---------- */
-  function gallery(photos, alt) {
+  /* Photo row: swipe, arrows, counter */
+  function gallery(photos, alt, ratio = '4 / 5') {
     const many = photos.length > 1;
-    return `<div class="gallery"${many ? ' data-gallery' : ''}>
-      <div class="gallery-track"${many ? ' tabindex="0" aria-label="' + esc(alt) + ' photos"' : ''}>${photos.map((src, i) => `<img src="${esc(src)}" alt="${esc(alt)}, photo ${i + 1}" loading="lazy" decoding="async">`).join('')}</div>
+    return `<div class="gallery"${many ? ' data-gallery' : ''} style="--ratio:${ratio}">
+      <div class="gallery-track"${many ? ` tabindex="0" aria-label="${esc(alt)}: photos"` : ''}>${photos.map((s, i) => img(s, `${alt}, photo ${i + 1}`)).join('')}</div>
       ${many ? `<span class="gallery-count" aria-hidden="true">1 / ${photos.length}</span>
       <button class="gallery-btn gallery-prev" type="button" aria-label="Previous photo">${ICON.left}</button>
       <button class="gallery-btn gallery-next" type="button" aria-label="Next photo">${ICON.right}</button>` : ''}
@@ -45,47 +47,30 @@
       track.addEventListener('scroll', () => { count.textContent = `${Math.round(track.scrollLeft / track.clientWidth) + 1} / ${n}`; }, { passive: true });
     });
   }
-  const isFree = (k) => k.status === 'Available';
-  function kittenCard(k) {
-    return `<article class="kitten${isFree(k) ? '' : ' is-reserved'}">
-      ${gallery(k.photos, k.name)}
-      <div class="kitten-body">
-        <div class="kitten-top"><h3><a href="#/kitten/${k.id}">${esc(k.name)}</a></h3><span class="status${isFree(k) ? '' : ' is-reserved'}">${esc(k.status)}</span></div>
-        <div class="kitten-meta">${esc(k.sex)}, ${esc(k.breed)}</div>
-        <div class="kitten-meta">Born ${esc(k.born)}</div>
-        ${k.pet || k.breeding ? `<div class="kitten-prices">${k.pet ? `<span>For pet<b>${esc(k.pet)}</b></span>` : ''}${k.breeding ? `<span>For breeding<b>${esc(k.breeding)}</b></span>` : ''}</div>` : ''}
-        <div class="actions">
-          ${isFree(k) ? `<a class="btn btn-primary btn-sm" href="#/apply/${k.id}">Apply for ${esc(k.name)}</a>` : ''}
-          <a class="btn btn-secondary btn-sm" href="#/kitten/${k.id}">Details</a>
-        </div>
-      </div>
-    </article>`;
-  }
-  const parentCard = ([name, breed, photo]) => `<article class="parent"><img src="${esc(photo)}" alt="${esc(name)}" loading="lazy"><h3>${esc(name)}</h3><p>${esc(breed)}</p></article>`;
-  const intro = (title, lead, crumb) => `<section class="wrap page-intro">${crumb ? `<nav class="crumbs" aria-label="Breadcrumbs"><a href="#/">Home</a><span aria-hidden="true">/</span><span>${esc(crumb)}</span></nav>` : ''}<h1>${esc(title)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</section>`;
-  const applyCta = () => `<section class="wrap section"><div class="split top"><div><h2>Found your kitten?</h2></div><div><p class="lead">Leave a request about your desired gender, color, and goals for your future kitten, and we will contact you!</p><div class="actions"><a class="btn btn-primary" href="#/apply">Apply for a kitten</a><a class="btn btn-secondary" href="${C.telegram}" target="_blank" rel="noopener">Write in Telegram</a></div></div></div></section>`;
+  const intro = (o) => `<section class="wrap page-intro">${o.kicker ? `<p class="kicker">${esc(o.kicker)}</p>` : ''}<h1${/^[a-z]|^[A-Z]{3,} /.test(o.title) ? ' class="fix-case"' : ''}>${esc(o.title)}</h1>${o.text ? `<p class="lead">${esc(o.text)}</p>` : ''}</section>`;
 
-  /* ---------- Form ---------- */
-  function formHTML(kitten) {
+  /* ---------- Application form ---------- */
+  function formHTML() {
     const F = D.form;
-    const opts = (name, list, type = 'radio') => `<div class="options">${list.map((v, i) => `<label class="option"><input type="${type}" name="${name}" value="${esc(v)}"${type === 'radio' && i === 0 && name === 'gender' ? '' : ''}><span>${esc(v)}</span></label>`).join('')}</div>`;
+    const field = (f, i) => {
+      const id = `f${i}`;
+      if (f.type === 'phone') return `<div class="field"><label for="${id}">${esc(f.title)}</label><p class="hint">${esc(f.hint)}</p><input class="input" id="${id}" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${esc(f.placeholder)}" data-required></div>`;
+      const type = f.type === 'check' ? 'checkbox' : 'radio';
+      const opts = `<div class="options">${f.options.map((o) => `<label class="option"><input type="${type}" name="${f.name}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`;
+      return `<fieldset class="field"><legend>${esc(f.title)}</legend>${f.hint ? `<p class="hint">${esc(f.hint)}</p>` : ''}${opts}
+        ${f.other ? `<input class="input input-other" name="${f.name}-other" placeholder="${esc(f.other)}" aria-label="${esc(f.other)}">` : ''}
+        ${f.note ? `<p class="hint after">${esc(f.note)}</p>` : ''}
+        ${f.placeholder ? `<input class="input input-other" name="${f.name}-contact" placeholder="${esc(f.placeholder)}" aria-label="${esc(f.placeholder)}">` : ''}</fieldset>`;
+    };
     return `<section class="apply" id="apply"><div class="narrow">
       <h2>${esc(F.title)}</h2>
-      <p class="lead">${esc(F.lead)}</p>
+      <p class="lead">${esc(F.text)}</p>
       <form class="form" id="applyForm" novalidate>
-        ${kitten ? `<div class="selected-kitten"><img src="${esc(kitten.photos[0])}" alt=""><div><span class="muted">You are applying for</span><strong>${esc(kitten.name)}</strong></div><input type="hidden" name="kitten" value="${esc(kitten.name)}"></div>` : ''}
-        <div class="field"><label for="fPhone">Phone number</label><p class="hint">${esc(F.phoneHint)}</p><input class="input" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 00 000 00 00" data-required></div>
-        <fieldset class="field"><legend>What gender would you like a kitten?</legend>${opts('gender', F.gender)}</fieldset>
-        <fieldset class="field"><legend>What color would you like a kitten?</legend><p class="hint">${esc(F.colorHint)} <a href="#/colours">See colours</a></p>${opts('color', F.colors, 'checkbox')}</fieldset>
-        <fieldset class="field"><legend>Which messenger would be convenient for you to use for communication?</legend>${opts('messenger', F.messengers)}<input class="input" style="margin-top:12px" name="contact" placeholder="Username or phone number" aria-label="Username or phone number"></fieldset>
-        <fieldset class="field"><legend>Pet or breed</legend>${opts('purpose', F.purpose)}</fieldset>
-        <fieldset class="field"><legend>Are you in Ukraine or abroad?</legend><p class="hint">${esc(F.locationHint)}</p>${opts('location', F.location)}</fieldset>
-        <fieldset class="field"><legend>Your budget</legend><p class="hint">${esc(F.budgetHint)}</p>${opts('budget', F.budget)}</fieldset>
-        <fieldset class="field"><legend>What type of coat?</legend>${opts('coat', F.coat)}</fieldset>
-        <p class="form-error" id="formError" hidden>Please enter your phone number so we can contact you.</p>
-        <div class="form-foot"><button class="btn btn-primary" type="submit">Send application</button><p>${esc(F.consent)}</p></div>
+        ${F.fields.map(field).join('')}
+        <p class="form-error" id="formError" hidden>${esc(F.fields[0].title)}</p>
+        <div class="form-foot"><button class="btn btn-primary" type="submit">${esc(F.button)}</button><p>${esc(F.consent)}</p></div>
       </form>
-      <div class="form-done" id="formDone" hidden><h3>Application sent</h3><p>This is a design preview, so nothing was sent. On the live site the application goes straight to the cattery.</p></div>
+      <div class="form-done" id="formDone" hidden><p>Design preview: the form does not send. On the live site keep the Tilda form settings.</p></div>
     </div></section>`;
   }
   function initForm() {
@@ -104,53 +89,45 @@
   }
 
   /* ---------- Pages ---------- */
-  const H = D.home;
   const pages = {
     home() {
-      const free = D.kittens.filter(isFree);
+      const M = D.home, K = M.kittens;
       return `
       <section class="wrap hero">
         <div class="hero-grid">
-          <div>
-            <h1>${esc(H.title)}</h1>
-            <p class="lead">${esc(H.lead)}</p>
-            <div class="actions"><a class="btn btn-primary" href="#/kittens">Available kittens</a><a class="btn btn-secondary" href="#/apply">Apply for a kitten</a></div>
-          </div>
-          <div class="hero-media">
-            <img src="${esc(H.photo)}" alt="British golden chinchilla kitten" fetchpriority="high">
-            <a class="hero-note" href="#/kittens"><img src="${esc(free[0].photos[0])}" alt=""><div><strong>${free.length} kittens available</strong><span>Born August 2026</span></div></a>
-          </div>
+          <div class="hero-copy"><h1>${esc(M.hero.title)}</h1><p class="lead">${esc(M.hero.text)}</p><div class="actions">${btn(M.hero.button)}</div></div>
+          <div class="hero-media"><img src="${esc(M.hero.photo)}" alt="British golden chinchilla kitten" fetchpriority="high"></div>
         </div>
-        <dl class="facts">${H.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
       </section>
 
       <section class="wrap section">
-        <div class="section-head"><div><h2>${esc(H.kittensTitle)}</h2><p class="lead">${esc(H.kittensLead)}</p></div><a class="link" href="#/kittens">All kittens ${ICON.arrow}</a></div>
-        <div class="kitten-grid">${free.slice(0, 3).map(kittenCard).join('')}</div>
+        <div class="center-head"><h2>${esc(K.title)}</h2><p class="lead">${esc(K.text)}</p></div>
+        <div class="mosaic">${K.photos.map((s, i) => img(s, `Golden Garden kittens, photo ${i + 1}`)).join('')}</div>
+        <div class="actions center">${btn(K.button, 'btn-secondary')}</div>
       </section>
 
       <section class="wrap section">
         <div class="split">
-          <div class="split-media"><img src="${esc(H.welcome.photo)}" alt="British golden chinchilla cat of Golden Garden" loading="lazy"></div>
-          <div class="prose"><h2>${esc(H.welcome.title)}</h2>${paras(H.welcome.text)}<div class="actions"><a class="btn btn-secondary" href="#/about-kittens">Read about kittens</a></div></div>
+          <div class="split-media">${img(M.welcome.photo, 'British golden chinchilla cat of Golden Garden')}</div>
+          <div class="prose"><h2 class="h2-sm">${esc(M.welcome.title)}</h2>${paras(M.welcome.text)}</div>
         </div>
-        <div class="strip">${H.welcome.gallery.map((s) => `<img src="${esc(s)}" alt="Golden Garden kitten" loading="lazy">`).join('')}</div>
       </section>
 
       <section class="wrap section">
-        <div class="section-head"><div><h2>${esc(H.ourBritish.title)}</h2><div class="lead" style="margin-top:16px">${paras(H.ourBritish.text)}</div></div><a class="link" href="#/parents">All parents ${ICON.arrow}</a></div>
-        <div class="parent-row">${D.parents.slice(0, 6).map(parentCard).join('')}</div>
+        <div class="split reverse">
+          <div class="split-media wide">${img(M.ourBritish.photo, 'Sun Star Chester for Golden Garden')}</div>
+          <div class="prose"><h2>${esc(M.ourBritish.title)}</h2>${paras(M.ourBritish.text)}<div class="actions">${btn(M.ourBritish.button, 'btn-secondary')}</div></div>
+        </div>
       </section>
 
       <section class="wrap section">
-        <div class="section-head"><div><h2>Before you choose</h2></div></div>
-        <div class="guide-grid">${H.guides.map((g) => `<a class="guide" href="#/${g.route}"><img src="${esc(g.photo)}" alt="" loading="lazy"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><span class="link">${esc(g.button)} ${ICON.arrow}</span></a>`).join('')}</div>
+        <div class="topics">${M.topics.map((t) => `<article class="topic">${img(t.photo, '')}<div class="topic-body"><h3>${esc(t.title)}</h3>${paras(t.text)}<div class="actions">${btn(t.button, 'btn-secondary btn-sm')}</div></div></article>`).join('')}</div>
       </section>
 
       <section class="wrap section">
         <div class="split top">
-          <div class="split-media"><img src="${esc(H.faqPhoto)}" alt="British golden chinchilla cat" loading="lazy"></div>
-          <div><h2>About the breed</h2><div class="faq" style="margin-top:32px">${H.faq.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="answer">${lines(a)}</div></details>`).join('')}</div></div>
+          <div class="split-media">${img(M.faqPhoto, 'Longhair British golden chinchilla kitten')}</div>
+          <div class="faq">${M.faq.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="answer">${paras(a)}</div></details>`).join('')}</div>
         </div>
       </section>
 
@@ -158,205 +135,149 @@
     },
 
     kittens() {
-      return `${intro(D.kittensPage.title, D.kittensPage.lead)}
-      <section class="wrap section" style="padding-top:48px">
-        <div class="filters" role="group" aria-label="Filter kittens">
-          <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
-          <button class="chip" type="button" data-f="available" aria-pressed="false">Available</button>
-          <button class="chip" type="button" data-f="Boy" aria-pressed="false">Boys</button>
-          <button class="chip" type="button" data-f="Girl" aria-pressed="false">Girls</button>
-        </div>
-        <div class="kitten-grid" id="kittenGrid">${D.kittens.map(kittenCard).join('')}</div>
-      </section>${applyCta()}`;
-    },
-
-    kitten(id) {
-      const k = D.kittens.find((x) => x.id === id);
-      if (!k) return pages.notFound();
-      const [first, ...rest] = k.photos;
-      const pairs = [];
-      for (let i = 0; i < rest.length; i += 2) pairs.push(rest.slice(i, i + 2));
-      return `<section class="wrap">
-        <div class="kp">
-          <div class="kp-photos">
-            <img src="${esc(first)}" alt="${esc(k.name)}, photo 1">
-            ${pairs.map((p, j) => `<div class="pair">${p.map((s, i) => `<img src="${esc(s)}" alt="${esc(k.name)}, photo ${j * 2 + i + 2}" loading="lazy">`).join('')}</div>`).join('')}
-          </div>
-          <div class="kp-info">
-            <nav class="crumbs" aria-label="Breadcrumbs"><a href="#/kittens">Kittens</a><span aria-hidden="true">/</span><span>${esc(k.name)}</span></nav>
-            <span class="status${isFree(k) ? '' : ' is-reserved'}">${esc(k.status)}</span>
-            <h1>${esc(k.name)}</h1>
-            <dl class="specs">
-              <div><dt>Sex</dt><dd>${esc(k.sex)}</dd></div>
-              <div><dt>Breed and colour</dt><dd>${esc(k.breed)}</dd></div>
-              <div><dt>Born</dt><dd>${esc(k.born)}</dd></div>
-              ${k.pet ? `<div><dt>Price for pet</dt><dd class="kp-price">${esc(k.pet)}</dd></div>` : ''}
-              ${k.breeding ? `<div><dt>Price for breeding</dt><dd class="kp-price">${esc(k.breeding)}</dd></div>` : ''}
-            </dl>
-            <div class="actions" style="margin-top:0">
-              ${isFree(k) ? `<a class="btn btn-primary" href="#/apply/${k.id}">Apply for ${esc(k.name)}</a>` : `<a class="btn btn-primary" href="#/kittens">See available kittens</a>`}
-              <a class="btn btn-secondary" href="${C.telegram}" target="_blank" rel="noopener">Ask in Telegram</a>
-            </div>
-            <p class="muted" style="margin-top:32px;font-size:16px">Documents, delivery and the Baby Start package are described on the <a href="#/information">Information</a> page.</p>
-          </div>
-        </div>
-      </section>
-      <section class="wrap section"><div class="section-head"><div><h2>Other kittens</h2></div><a class="link" href="#/kittens">All kittens ${ICON.arrow}</a></div>
-        <div class="kitten-grid">${D.kittens.filter((x) => x.id !== id && isFree(x)).slice(0, 3).map(kittenCard).join('')}</div></section>`;
+      const K = D.kittensPage;
+      return `${intro(K)}
+      <section class="wrap section first">${K.items.map((k) => `<article class="kitten-row">
+        ${gallery(k.photos.map((p) => P(p, 1000)), k.name, '1 / 1')}
+        <div class="kitten-info"><h2>${esc(k.name)}</h2><ul class="kitten-lines">${k.lines.map((l) => {
+          const [a, ...b] = l.split(': ');
+          return b.length ? `<li><span>${esc(a)}</span><b>${esc(b.join(': '))}</b></li>` : `<li class="breed">${esc(l)}</li>`;
+        }).join('')}</ul></div>
+      </article>`).join('')}</section>`;
     },
 
     parents() {
-      return `${intro(D.parentsPage.title, D.parentsPage.lead)}
-      <section class="wrap section" style="padding-top:64px"><div class="parent-grid">${D.parents.map(parentCard).join('')}</div></section>
-      <section class="wrap section"><div class="split top"><div><h2>${esc(H.ourBritish.title)}</h2></div><div class="prose lead">${paras(H.ourBritish.text)}</div></div></section>
-      ${applyCta()}`;
+      const R = D.parentsPage;
+      return `${intro(R)}
+      <section class="wrap section first"><div class="parent-grid">${R.items.map(([breed, name, p]) => `<article class="parent">${img(P(p, 800), name)}<p class="parent-breed">${esc(breed)}</p><h2>${esc(name)}</h2></article>`).join('')}</div></section>`;
     },
 
     information() {
-      const P = D.infoPage;
-      return `${intro(P.title, P.lead)}
-      <section class="wrap info-layout">
-        <nav class="toc" aria-label="On this page">${P.sections.map((s) => `<a href="#/information/${s.id}" data-toc="${s.id}">${esc(s.title)}</a>`).join('')}</nav>
-        <div>${P.sections.map((s) => `<section class="info-section" id="${s.id}">
-          ${s.photo ? `<img src="${esc(s.photo)}" alt="" loading="lazy">` : ''}
-          <h2>${esc(s.title)}</h2>
-          <div class="prose${s.note ? ' note-card' : ''}">${paras(s.body)}${s.list ? tick(s.list) : ''}</div>
-        </section>`).join('')}</div>
-      </section>${applyCta()}`;
+      const I = D.infoPage;
+      return `${intro(I)}
+      <section class="narrow section first"><div class="faq">${I.accordion.map((s, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(s.title)}</summary><div class="answer">${paras(s.body)}${s.list ? ticks(s.list) : ''}</div></details>`).join('')}</div></section>
+      <section class="wrap section"><div class="split top"><h2>${esc(I.newParents.title)}</h2><div class="prose">${paras(I.newParents.body)}</div></div></section>
+      <section class="wrap section"><div class="split">
+        <div class="split-media">${img(I.firstDays.photo, 'Kitten in a new home')}</div>
+        <p class="statement">${esc(I.firstDays.text)}</p>
+      </div></section>
+      <section class="wrap section"><div class="split reverse">
+        <div class="split-media">${img(I.adaptation.photo, 'Kitten adapting to a new home')}</div>
+        <div class="prose"><h2>${esc(I.adaptation.title)}</h2>${paras(I.adaptation.body)}</div>
+      </div></section>
+      <section class="wrap section"><blockquote class="quote">${esc(I.quote)}</blockquote></section>
+      <section class="narrow section"><div class="note-card">${paras(I.deposit)}</div></section>`;
     },
 
     graduates() {
-      return `${intro(D.graduatesPage.title, D.graduatesPage.lead)}
-      <section class="wrap section" style="padding-top:64px"><div class="grad-grid">${D.graduates.map(([name, who, where, photos], i) => `<figure class="grad" style="margin:0">
-        <button type="button" data-lb="${i}" aria-label="Open photos of ${esc(name)}"><img src="${esc(T(photos[0], 800))}" alt="${esc(name)}" loading="lazy">${photos.length > 1 ? `<span class="gallery-count">${photos.length} photos</span>` : ''}</button>
-        <figcaption><h3>${esc(name)}</h3><p>${esc(who)}. ${esc(where)}</p></figcaption></figure>`).join('')}</div></section>
-      ${applyCta()}`;
+      const G = D.graduatesPage;
+      return `${intro(G)}
+      <section class="wrap section first"><div class="grad-grid">${G.items.map(([name, where, photos], i) => `<figure class="grad">
+        <button type="button" data-lb="${i}" aria-label="${esc(name)}: open photos">${img(P(photos[0], 800), name)}${photos.length > 1 ? `<span class="gallery-count">1 / ${photos.length}</span>` : ''}</button>
+        <figcaption><h2>${esc(name)}</h2><p>${esc(where)}</p></figcaption></figure>`).join('')}</div></section>`;
     },
 
     shows() {
       const S = D.showsPage;
-      return `${intro(S.title, S.lead, 'Exhibitions & Health')}
-      <section class="wrap section" style="padding-top:64px">${S.champions.map((c) => `<div class="champion-wrap">
-        <div class="champion"><img src="${esc(c.photo)}" alt="${esc(c.name)}" loading="lazy"><img class="doc" src="${esc(c.doc)}" alt="Certificate: ${esc(c.title)}" loading="lazy"></div>
-        <div class="champion-title"><h2>${esc(c.name)}</h2><span>${esc(c.title)}</span></div></div>`).join('')}</section>
-      ${applyCta()}`;
+      return `${intro(S)}
+      <section class="wrap section first">${S.items.map((c) => `<article class="champion-wrap">
+        <div class="champion">${c.photos.map((s, i) => img(s, `${c.name}, photo ${i + 1}`)).join('')}</div>
+        <div class="champion-title"><h2>${esc(c.name)}</h2><span>${esc(c.title)}</span></div>
+      </article>`).join('')}</section>`;
     },
 
     'about-kittens'() {
       const A = D.aboutKittens;
-      return `${intro(A.title, A.lead, 'About kittens')}
-      <div class="wrap"><div class="article-hero">${A.photos.slice(0, 2).map((s) => `<img src="${esc(s)}" alt="Golden Garden kitten" loading="lazy">`).join('')}</div></div>
-      <div class="narrow">${A.sections.map((s, i) => `<section class="block"><h2>${esc(s.title)}</h2>${paras(s.body)}<p class="list-title">${esc(s.listTitle)}</p>${tick(s.list)}${paras(s.after)}</section>${i === 0 ? `<blockquote class="quote">${esc(A.quote)}</blockquote>` : ''}`).join('')}</div>
-      <div class="wrap"><div class="article-hero" style="margin-top:96px">${A.photos.slice(2).map((s) => `<img src="${esc(s)}" alt="Golden Garden kitten" loading="lazy">`).join('')}</div></div>
-      ${guideNext('about-kittens')}`;
+      const sec = (s) => `<section class="block">${s.title ? `<h2>${esc(s.title)}</h2>` : ''}${paras(s.intro)}<p class="list-title">${esc(s.listTitle)}</p>${ticks(s.list)}${paras(s.after)}</section>`;
+      return `${intro(A)}
+      <div class="wrap"><div class="pair">${A.photos.slice(0, 2).map((s) => img(s, 'Golden Garden kitten')).join('')}</div></div>
+      <div class="narrow">${sec(A.character)}</div>
+      <div class="wrap"><blockquote class="quote">${esc(A.quote)}</blockquote></div>
+      <div class="narrow">${sec(A.coat)}</div>
+      <div class="wrap"><div class="pair" style="margin-top:clamp(64px,7vw,112px)">${A.photos.slice(2).map((s) => img(s, 'Golden Garden kitten')).join('')}</div></div>
+      <div class="narrow">${sec(A.moving)}</div>`;
     },
 
     'boy-or-girl'() {
       const B = D.boyOrGirl;
-      return `${intro(B.title, B.lead, 'Boy or girl')}
-      <div class="wrap"><div class="article-hero">${B.photos.map((s) => `<img src="${esc(s)}" alt="British golden chinchilla kittens" loading="lazy">`).join('')}</div></div>
-      <div class="narrow"><section class="block"><p class="lead" style="color:var(--ink)">${esc(B.intro)}</p></section></div>
-      <div class="wrap"><section class="block"><h2>Nature</h2><div class="compare">${B.nature.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div><p class="lead" style="margin-top:32px">${esc(B.natureNote)}</p></section>
-      <section class="block"><h2>${esc(B.lookTitle)}</h2><div class="compare">${B.looks.map(([t, l]) => `<div><h3>${esc(t)}</h3>${tick(l)}</div>`).join('')}</div></section></div>
-      ${guideNext('boy-or-girl')}`;
+      return `<section class="wrap page-intro"><h1>${esc(B.title)}</h1><p class="kicker" style="margin-top:16px">${esc(B.kicker)}</p><p class="lead">${esc(B.text)}</p></section>
+      <div class="wrap"><div class="pair">${B.photos.map((s) => img(s, 'British golden chinchilla kittens')).join('')}</div></div>
+      <div class="narrow"><section class="block"><p class="statement">${esc(B.intro)}</p></section></div>
+      <div class="wrap">
+        <section class="block"><h2>${esc(B.nature.title)}</h2><div class="compare"><div><h3>Male</h3><p>${esc(B.nature.male)}</p></div><div><h3>Female</h3><p>${esc(B.nature.female)}</p></div></div><p class="lead" style="margin-top:32px">${esc(B.nature.note)}</p></section>
+        <section class="block"><h2>${esc(B.looks.title)}</h2><div class="compare">${[B.looks.boy, B.looks.girl].map(([t, l]) => `<div><h3>${esc(t)}</h3>${ticks(l)}</div>`).join('')}</div></section>
+      </div>`;
     },
 
     longhair() {
       const L = D.longhair;
-      return `${intro(L.title, L.lead, 'Longhair')}
-      <div class="wrap"><div class="article-hero">${L.photos.map((s) => `<img src="${esc(s)}" alt="British longhair golden chinchilla" loading="lazy">`).join('')}</div></div>
-      <div class="narrow"><section class="block">${paras(L.body)}</section><section class="block"><h2>${esc(L.diffTitle)}</h2>${paras(L.diff)}</section></div>
-      ${guideNext('longhair')}`;
+      return `${intro(L)}
+      <div class="wrap"><div class="pair">${L.photos.map((s) => img(s, 'British longhair golden chinchilla')).join('')}</div></div>
+      <div class="narrow"><section class="block prose">${paras(L.body)}</section><section class="block"><h2>${esc(L.diffTitle)}</h2>${paras(L.diff)}</section></div>`;
     },
 
     colours() {
       const K = D.colours;
-      return `${intro(K.title, K.lead, 'Colours')}
+      return `${intro(K)}
       <div class="wrap">${K.items.map((c) => `<section class="colour">
-        <div class="colour-head"><h2>${esc(c.name)}</h2><p>${esc(c.text)}</p></div>
-        <div class="colour-row" tabindex="0" aria-label="${esc(c.name)} photos">${c.photos.map((p) => `<img src="${esc(T(p, 700))}" alt="${esc(c.name)}" loading="lazy">`).join('')}</div>
+        <div class="colour-head"><h2>${esc(c.name)}</h2><div>${paras(c.text)}</div></div>
+        <div class="colour-row" tabindex="0" aria-label="${esc(c.name)}: photos">${c.photos.map((p) => img(P(p, 700), c.name)).join('')}</div>
       </section>`).join('')}</div>
-      <div class="narrow"><section class="block">${paras(K.outro)}</section></div>
-      ${guideNext('colours')}`;
-    },
-
-    apply(id) {
-      const k = D.kittens.find((x) => x.id === id && isFree(x));
-      return formHTML(k).replace('class="apply"', 'class="apply" style="margin-top:0"');
-    },
-
-    notFound() {
-      return `${intro('Page not found', 'This page does not exist. Go back to the home page.')}<div class="wrap actions"><a class="btn btn-primary" href="#/">Home</a></div>`;
+      <div class="narrow"><section class="block prose">${paras(K.outro)}</section></div>`;
     },
   };
 
-  function guideNext(current) {
-    const list = H.guides.filter((g) => g.route !== current);
-    return `<section class="wrap section"><div class="section-head"><div><h2>Read next</h2></div></div>
-      <div class="guide-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">${list.map((g) => `<a class="guide" href="#/${g.route}"><img src="${esc(g.photo)}" alt="" loading="lazy"><h3>${esc(g.title)}</h3><span class="link">${esc(g.button)} ${ICON.arrow}</span></a>`).join('')}</div></section>${applyCta()}`;
-  }
-
-  /* ---------- Footer, header ---------- */
+  /* ---------- Header, footer, widget ---------- */
   function renderChrome() {
-    $('#logoIcon').src = D.logoIcon;
-    $('#langMenu').innerHTML = D.languages.map(([code, name, url], i) => `<li><a href="${url}" ${i === 0 ? 'aria-current="true"' : 'target="_blank" rel="noopener"'}>${name}<span>${code}</span></a></li>`).join('');
-    $('#mobileContacts').innerHTML = socials();
-    $('#footer').innerHTML = `<div class="wrap">
-      <div class="footer-top">
-        <div class="footer-brand"><img src="${esc(D.logoBig)}" alt="Golden Garden cattery logo"><h2>${esc(D.footer.title)}</h2><p style="color:#CDBDB4">${esc(D.footer.tagline)}</p><div class="socials">${socials()}</div></div>
-        <div><h3>With every kitten</h3><ul class="perks">${D.footer.perks.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
-        <div><h3>Pages</h3><nav class="footer-links" aria-label="Footer">
-          <a href="#/kittens">Available kittens</a><a href="#/parents">Parents</a><a href="#/information">Information</a><a href="#/graduates">Graduates</a><a href="#/shows">Exhibitions &amp; Health</a><a href="#/about-kittens">About kittens</a><a href="#/boy-or-girl">Boy or girl</a><a href="#/longhair">Longhair</a><a href="#/colours">Colours</a><a href="#/apply">Apply for a kitten</a></nav></div>
-      </div>
-      <div class="footer-bottom"><span>${esc(D.brand)}, ${esc(C.city)}</span><a href="tel:${C.phone.replace(/\s/g, '')}">${esc(C.phone)}</a></div>
+    $('#logoImg').src = D.logo;
+    $('#nav').innerHTML = H.menu.map(([l, r]) => `<a href="#/${r}" data-nav="${r}">${esc(l)}</a>`).join('');
+    $('#mobileNav').innerHTML = H.menu.map(([l, r]) => `<a href="#/${r}">${esc(l)}</a>`).join('');
+    $('#headerContacts').innerHTML = `<a class="contact-text" href="${tel}"><b>${esc(H.phone)}</b><span>${esc(H.city)}</span></a><div class="header-socials">${socials('icon-btn')}</div>`;
+    $$('.book').forEach((b) => (b.textContent = H.button));
+    $('#langMenu').innerHTML = H.languages.map(([code, name, url]) => `<li><a href="${url}" ${code === 'EN' ? 'aria-current="true"' : ''}>${esc(name)}<span>${esc(code)}</span></a></li>`).join('');
+    $('#mobileContacts').innerHTML = `<a class="mobile-phone" href="${tel}">${esc(H.phone)}</a><p class="muted">${esc(H.city)}</p><div class="socials">${socials('social light')}</div>`;
+    const F = D.footer;
+    $('#footer').innerHTML = `<div class="wrap footer-top">
+      <div class="footer-brand"><img src="${esc(D.logoBig)}" alt="Golden Garden cattery logo"><p>${esc(F.tagline)}</p></div>
+      <div><h2>${esc(F.title)}</h2><ul class="perks">${F.perks.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+      <div class="socials"><a class="social" href="${esc(F.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${ICON.ig}</a><a class="social" href="${tel}" aria-label="Call">${ICON.phone}</a><a class="social" href="${esc(H.socials.telegram)}" target="_blank" rel="noopener" aria-label="Telegram">${ICON.tg}</a></div></div>
     </div>`;
+    $('#widgetMenu').innerHTML = D.widget.map(([name, url]) => `<a href="${esc(url)}" ${url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${name === 'Telegram' ? ICON.tg : name === 'Phone' ? ICON.phone : ICON.ig}<span>${esc(name)}</span></a>`).join('');
   }
 
   /* ---------- Router ---------- */
   const main = $('#main');
   function route() {
-    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-    const [name = 'home', arg] = parts;
-    const fn = pages[name] || pages.notFound;
-    main.innerHTML = fn(arg);
-    document.title = (name === 'home' ? 'Golden Garden — British Golden Chinchilla cattery' : `${$('h1, h2', main)?.textContent || 'Golden Garden'} — Golden Garden`);
-    $$('[data-nav]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === name || (name === 'kitten' && a.dataset.nav === 'kittens')));
-    $$('[data-nav][aria-current]').forEach((a) => a.setAttribute('aria-current', 'page'));
+    const name = location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';
+    const toForm = name === 'form';
+    const page = pages[toForm ? 'home' : name] || pages.home;
+    main.innerHTML = page();
+    const h = $('h1', main);
+    document.title = !h || page === pages.home ? 'Golden Garden — British Golden Chinchilla' : `${h.textContent} — Golden Garden`;
+    $$('[data-nav]').forEach((a) => (a.dataset.nav === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     initGalleries(main);
     initForm();
-    if (name === 'kittens') initFilters();
-    if (name === 'information') initToc(arg);
     closeMenu();
-    if (!(name === 'information' && arg)) window.scrollTo(0, 0);
-  }
-  function initFilters() {
-    $$('.chip').forEach((c) => c.addEventListener('click', () => {
-      $$('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
-      const f = c.dataset.f;
-      const list = D.kittens.filter((k) => f === 'all' || (f === 'available' ? isFree(k) : k.sex === f));
-      $('#kittenGrid').innerHTML = list.map(kittenCard).join('');
-      initGalleries($('#kittenGrid'));
-    }));
-  }
-  function initToc(target) {
-    if (target) { const el = document.getElementById(target); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })); }
-    const links = $$('[data-toc]');
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.dataset.toc === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
-    $$('.info-section').forEach((s) => io.observe(s));
+    if (toForm) requestAnimationFrame(() => $('#apply').scrollIntoView());
+    else window.scrollTo(0, 0);
   }
 
-  /* ---------- Menus, lightbox ---------- */
+  /* ---------- Menus, lightbox, widget ---------- */
   const burger = $('.burger'), menu = $('#mobileMenu');
   function closeMenu() { menu.hidden = true; burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
   burger.addEventListener('click', () => { const open = menu.hidden; menu.hidden = !open; burger.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; });
   const langBtn = $('.lang-btn'), langMenu = $('#langMenu');
   langBtn.addEventListener('click', (e) => { e.stopPropagation(); langMenu.hidden = !langMenu.hidden; langBtn.setAttribute('aria-expanded', String(!langMenu.hidden)); });
+  const wBtn = $('#widgetBtn'), wMenu = $('#widgetMenu');
+  wBtn.addEventListener('click', (e) => { e.stopPropagation(); wMenu.hidden = !wMenu.hidden; wBtn.setAttribute('aria-expanded', String(!wMenu.hidden)); wBtn.innerHTML = wMenu.hidden ? ICON.chat : ICON.close; });
+  wBtn.innerHTML = ICON.chat;
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.lang')) { langMenu.hidden = true; langBtn.setAttribute('aria-expanded', 'false'); }
+    if (!e.target.closest('.widget')) { wMenu.hidden = true; wBtn.setAttribute('aria-expanded', 'false'); wBtn.innerHTML = ICON.chat; }
     const lb = e.target.closest('[data-lb]');
     if (lb) {
-      const [name, who, where, photos] = D.graduates[Number(lb.dataset.lb)];
-      $('#lbTrack').innerHTML = photos.map((p, i) => `<img src="${esc(T(p, 1600))}" alt="${esc(name)}, photo ${i + 1}">`).join('');
+      const [name, where, photos] = D.graduatesPage.items[Number(lb.dataset.lb)];
+      $('#lbTrack').innerHTML = photos.map((p, i) => `<img src="${esc(P(p, 1600))}" alt="${esc(name)}, photo ${i + 1}">`).join('');
       $('#lbCap').textContent = `${name}. ${where}`;
       $('#lightbox').showModal();
     }
